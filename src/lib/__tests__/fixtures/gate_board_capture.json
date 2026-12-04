@@ -1,0 +1,448 @@
+{
+  "_note": "Captured 2026-12-04 05:15:04 UTC (11:15 PM CT, 2026-12-03) from otto-q-core gxdrcyphqjzjsuhxuqtg with 0855-0857 applied: public.ottoq_gate_board('11111111-1111-1111-1111-111111111111', '33333333-3333-3333-3333-333333333333', NULL, 4) on demo run 79734636 at sim 14:30 UTC, stored as returned. 'tesla' is one owner's board (Tesla Robotaxi TN), as OrchestrAV asks for it; 'unknown_owner' is the refusal for an owner id that does not exist. The passes at 14:23 sim and earlier were recorded before 0857 and carry no exterior_soil_from. No car had gone out with work open when it was captured.",
+  "tesla": {
+    "ok": true,
+    "run": {
+      "status": "running",
+      "sim_clock": "2026-12-03T14:30:01.693087+00:00",
+      "sim_run_id": "79734636-8a6c-4ac3-9b8e-b87b005432bd"
+    },
+    "alerts": [
+      {
+        "alert": "gate.identity_unconfirmed",
+        "owner": "Tesla Robotaxi TN",
+        "pass_id": "31d27e57-359c-4f43-8f8c-98ebc856f168",
+        "vehicle": "Tesla-RT-004",
+        "identity": {
+          "by": "vehicle_data_only",
+          "vin": "TSL2026NASH004",
+          "make": "Tesla",
+          "model": "Cybercab",
+          "plate_read": null,
+          "vehicle_id": "b2222222-0002-0002-0002-000000000004",
+          "plate_on_record": null,
+          "asset_class_code": "tesla_model_y_robotaxi_2024"
+        },
+        "direction": "out",
+        "passed_at": "2026-12-03T14:22:28.948077+00:00",
+        "open_items": [],
+        "vehicle_id": "b2222222-0002-0002-0002-000000000004"
+      },
+      {
+        "alert": "gate.identity_unconfirmed",
+        "owner": "Tesla Robotaxi TN",
+        "pass_id": "255e57e2-f295-4bf3-818d-f51342ad5a42",
+        "vehicle": "Tesla-RT-006",
+        "identity": {
+          "by": "vehicle_data_only",
+          "vin": "TSL2026NASH006",
+          "make": "Tesla",
+          "model": "Model Y",
+          "plate_read": null,
+          "vehicle_id": "b2222222-0002-0002-0002-000000000006",
+          "plate_on_record": null,
+          "asset_class_code": "tesla_model_y_robotaxi_2024"
+        },
+        "direction": "in",
+        "passed_at": "2026-12-03T14:05:46.995865+00:00",
+        "open_items": [],
+        "vehicle_id": "b2222222-0002-0002-0002-000000000006"
+      }
+    ],
+    "arches": {
+      "exit": true,
+      "arrival": true
+    },
+    "counts": {
+      "in": 3,
+      "out": 4,
+      "in_custody": 3,
+      "condition_changed": 0,
+      "arrived_unexpected": 0,
+      "identity_unconfirmed": 2,
+      "departed_with_open_work": 0
+    },
+    "passes": [
+      {
+        "arch": "exit_arch",
+        "make": "Tesla",
+        "model": "Model Y",
+        "owner": "Tesla Robotaxi TN",
+        "alerts": [],
+        "pass_id": "53a4570d-37f2-49ed-9de4-a8aa8247791b",
+        "vehicle": "Tesla-AV-059",
+        "verdict": "clear",
+        "identity": {
+          "by": "plate",
+          "vin": "5YJ3E1EA100000059",
+          "make": "Tesla",
+          "model": "Model Y",
+          "plate_read": "TN-AV-059",
+          "vehicle_id": "c9746783-5432-47a5-aaf9-1f8a2978d03c",
+          "plate_on_record": "TN-AV-059",
+          "asset_class_code": "tesla_model_y_robotaxi_2024"
+        },
+        "readings": {
+          "tires": {
+            "per": "set",
+            "tread_mm": 7.7
+          },
+          "charge": {
+            "from": "telematics",
+            "soc_pct": 100
+          },
+          "sensors": {
+            "health_pct": 96
+          },
+          "identity": {
+            "vin": "5YJ3E1EA100000059",
+            "make": "Tesla",
+            "color": "gray",
+            "model": "Model Y",
+            "plate": "TN-AV-059",
+            "asset_class_code": "tesla_model_y_robotaxi_2024"
+          },
+          "underbody": "not_modeled",
+          "body_damage": [],
+          "exterior_soil": 0.0762,
+          "exterior_soil_from": "wear_ledger"
+        },
+        "visit_id": "0c1e0865-db7d-4d65-9615-96039d2dfa6c",
+        "direction": "out",
+        "passed_at": "2026-12-03T14:26:45.362191+00:00",
+        "signature": "2edc897fcb3f65806135e085604426650f8885c16197ae67f727cfbb2fdfd26c",
+        "open_items": [],
+        "vehicle_id": "c9746783-5432-47a5-aaf9-1f8a2978d03c",
+        "payload_hash": "73f9ac48786d1f80c12968ce7e8e4e73333f0f149bd81305ed30d9dfdc3ff460",
+        "reading_source": "twin_truth",
+        "signature_key_id": "system:v1",
+        "fleet_operator_id": "33333333-3333-3333-3333-333333333333"
+      },
+      {
+        "arch": "exit_arch",
+        "make": "Tesla",
+        "model": "Cybercab",
+        "owner": "Tesla Robotaxi TN",
+        "alerts": [
+          "gate.identity_unconfirmed"
+        ],
+        "pass_id": "31d27e57-359c-4f43-8f8c-98ebc856f168",
+        "vehicle": "Tesla-RT-004",
+        "verdict": "clear",
+        "identity": {
+          "by": "vehicle_data_only",
+          "vin": "TSL2026NASH004",
+          "make": "Tesla",
+          "model": "Cybercab",
+          "plate_read": null,
+          "vehicle_id": "b2222222-0002-0002-0002-000000000004",
+          "plate_on_record": null,
+          "asset_class_code": "tesla_model_y_robotaxi_2024"
+        },
+        "readings": {
+          "tires": {
+            "per": "set",
+            "tread_mm": 4.3
+          },
+          "charge": {
+            "from": "telematics",
+            "soc_pct": 100
+          },
+          "sensors": {
+            "health_pct": 91.7
+          },
+          "identity": {
+            "vin": "TSL2026NASH004",
+            "make": "Tesla",
+            "color": null,
+            "model": "Cybercab",
+            "plate": null,
+            "asset_class_code": "tesla_model_y_robotaxi_2024"
+          },
+          "underbody": "not_modeled",
+          "body_damage": [],
+          "exterior_soil": 0.428
+        },
+        "visit_id": "9d92096c-3191-4c1d-9e9e-231846861c19",
+        "direction": "out",
+        "passed_at": "2026-12-03T14:22:28.948077+00:00",
+        "signature": "049f9d3a849a76257ced08c05da391f1e834f267549d850530a49d25f0cafa87",
+        "open_items": [],
+        "vehicle_id": "b2222222-0002-0002-0002-000000000004",
+        "payload_hash": "a59cb39e911a99296eb801f75795f13c80c42713f20f607135a02c83cfd7ac30",
+        "reading_source": "twin_truth",
+        "signature_key_id": "system:v1",
+        "fleet_operator_id": "33333333-3333-3333-3333-333333333333"
+      },
+      {
+        "arch": "arrival_arch",
+        "make": "Tesla",
+        "model": "Model Y",
+        "owner": "Tesla Robotaxi TN",
+        "alerts": [],
+        "pass_id": "9ace9a55-1abd-4137-a805-e5aa79380483",
+        "vehicle": "Tesla-AV-052",
+        "verdict": "expected",
+        "identity": {
+          "by": "plate",
+          "vin": "5YJ3E1EA100000052",
+          "make": "Tesla",
+          "model": "Model Y",
+          "plate_read": "TN-AV-052",
+          "vehicle_id": "a24e3f67-3653-4bd0-9362-2dcfd3d6abe9",
+          "plate_on_record": "TN-AV-052",
+          "asset_class_code": "tesla_model_y_robotaxi_2024"
+        },
+        "readings": {
+          "tires": {
+            "per": "set",
+            "tread_mm": 5.8
+          },
+          "charge": {
+            "from": "telematics",
+            "soc_pct": 79
+          },
+          "sensors": {
+            "health_pct": 97.9
+          },
+          "identity": {
+            "vin": "5YJ3E1EA100000052",
+            "make": "Tesla",
+            "color": "gray",
+            "model": "Model Y",
+            "plate": "TN-AV-052",
+            "asset_class_code": "tesla_model_y_robotaxi_2024"
+          },
+          "underbody": "not_modeled",
+          "body_damage": [],
+          "exterior_soil": 0.402
+        },
+        "visit_id": "72382952-ec05-421a-beee-3ca407332a3d",
+        "direction": "in",
+        "passed_at": "2026-12-03T14:18:20.508351+00:00",
+        "signature": "64f4bcea227c190d9f94d6f99d927f75bf83849528b101b4a429b4bfc4d671eb",
+        "open_items": [],
+        "vehicle_id": "a24e3f67-3653-4bd0-9362-2dcfd3d6abe9",
+        "payload_hash": "893d0a7075d6fb23488c910e122130b2d4a2d94983d0754d2cf5dbead0126eed",
+        "reading_source": "twin_truth",
+        "signature_key_id": "system:v1",
+        "fleet_operator_id": "33333333-3333-3333-3333-333333333333"
+      },
+      {
+        "arch": "exit_arch",
+        "make": "Tesla",
+        "model": "Model Y",
+        "owner": "Tesla Robotaxi TN",
+        "alerts": [],
+        "pass_id": "54e17cbd-fbac-488a-a2d3-c11c372e2230",
+        "vehicle": "Tesla-AV-047",
+        "verdict": "clear",
+        "identity": {
+          "by": "plate",
+          "vin": "5YJ3E1EA100000047",
+          "make": "Tesla",
+          "model": "Model Y",
+          "plate_read": "TN-AV-047",
+          "vehicle_id": "814c9bc7-cf99-4028-93ba-1896279b574a",
+          "plate_on_record": "TN-AV-047",
+          "asset_class_code": "tesla_model_y_robotaxi_2024"
+        },
+        "readings": {
+          "tires": {
+            "per": "set",
+            "tread_mm": 3.4
+          },
+          "charge": {
+            "from": "telematics",
+            "soc_pct": 100
+          },
+          "sensors": {
+            "health_pct": 93.2
+          },
+          "identity": {
+            "vin": "5YJ3E1EA100000047",
+            "make": "Tesla",
+            "color": "gray",
+            "model": "Model Y",
+            "plate": "TN-AV-047",
+            "asset_class_code": "tesla_model_y_robotaxi_2024"
+          },
+          "underbody": "not_modeled",
+          "body_damage": [],
+          "exterior_soil": 0.593
+        },
+        "visit_id": "488f3ff9-48c1-4917-9f7b-1a9dadc5c220",
+        "direction": "out",
+        "passed_at": "2026-12-03T14:13:00.186786+00:00",
+        "signature": "6ee57165839f1f838d24f7a99aae521fc1d4e65f5e757225d77f3620ec80d285",
+        "open_items": [],
+        "vehicle_id": "814c9bc7-cf99-4028-93ba-1896279b574a",
+        "payload_hash": "99145dce664d303056c4f13375cba06ad4ead52c9e6a596c9e66f287e878ea6a",
+        "reading_source": "twin_truth",
+        "signature_key_id": "system:v1",
+        "fleet_operator_id": "33333333-3333-3333-3333-333333333333"
+      }
+    ],
+    "custody": [
+      {
+        "owner": "Tesla Robotaxi TN",
+        "soc_in": null,
+        "soc_out": 100,
+        "soil_in": null,
+        "vehicle": "Tesla-AV-059",
+        "depot_id": "11111111-1111-1111-1111-111111111111",
+        "soil_out": 0.0762,
+        "visit_id": "0c1e0865-db7d-4d65-9615-96039d2dfa6c",
+        "damage_in": null,
+        "dwell_min": null,
+        "sdr_count": 2,
+        "arrived_at": null,
+        "damage_out": [],
+        "energy_kwh": 3.39,
+        "in_pass_id": null,
+        "sim_run_id": "79734636-8a6c-4ac3-9b8e-b87b005432bd",
+        "vehicle_id": "c9746783-5432-47a5-aaf9-1f8a2978d03c",
+        "data_source": "twin",
+        "departed_at": "2026-12-03T14:26:45.362191+00:00",
+        "identity_in": null,
+        "out_pass_id": "53a4570d-37f2-49ed-9de4-a8aa8247791b",
+        "tread_in_mm": null,
+        "contract_met": true,
+        "identity_out": "plate",
+        "tread_out_mm": 7.7,
+        "custody_began": "before_the_run",
+        "custody_state": "returned_ready",
+        "services_done": [
+          "interior_tidy",
+          "charge_dcfc"
+        ],
+        "arrival_verdict": null,
+        "asset_class_code": "tesla_model_y_robotaxi_2024",
+        "damage_in_custody": null,
+        "departure_verdict": "clear",
+        "fleet_operator_id": "33333333-3333-3333-3333-333333333333",
+        "open_items_at_exit": []
+      },
+      {
+        "owner": "Tesla Robotaxi TN",
+        "soc_in": null,
+        "soc_out": 100,
+        "soil_in": null,
+        "vehicle": "Tesla-RT-004",
+        "depot_id": "11111111-1111-1111-1111-111111111111",
+        "soil_out": 0.428,
+        "visit_id": "9d92096c-3191-4c1d-9e9e-231846861c19",
+        "damage_in": null,
+        "dwell_min": null,
+        "sdr_count": 2,
+        "arrived_at": null,
+        "damage_out": [],
+        "energy_kwh": 2.68,
+        "in_pass_id": null,
+        "sim_run_id": "79734636-8a6c-4ac3-9b8e-b87b005432bd",
+        "vehicle_id": "b2222222-0002-0002-0002-000000000004",
+        "data_source": "twin",
+        "departed_at": "2026-12-03T14:22:28.948077+00:00",
+        "identity_in": null,
+        "out_pass_id": "31d27e57-359c-4f43-8f8c-98ebc856f168",
+        "tread_in_mm": null,
+        "contract_met": true,
+        "identity_out": "vehicle_data_only",
+        "tread_out_mm": 4.3,
+        "custody_began": "before_the_run",
+        "custody_state": "returned_ready",
+        "services_done": [
+          "charge_dcfc",
+          "interior_tidy"
+        ],
+        "arrival_verdict": null,
+        "asset_class_code": "tesla_model_y_robotaxi_2024",
+        "damage_in_custody": null,
+        "departure_verdict": "clear",
+        "fleet_operator_id": "33333333-3333-3333-3333-333333333333",
+        "open_items_at_exit": []
+      },
+      {
+        "owner": "Tesla Robotaxi TN",
+        "soc_in": 79,
+        "soc_out": null,
+        "soil_in": 0.402,
+        "vehicle": "Tesla-AV-052",
+        "depot_id": "11111111-1111-1111-1111-111111111111",
+        "soil_out": null,
+        "visit_id": "72382952-ec05-421a-beee-3ca407332a3d",
+        "damage_in": [],
+        "dwell_min": null,
+        "sdr_count": 0,
+        "arrived_at": "2026-12-03T14:18:20.508351+00:00",
+        "damage_out": null,
+        "energy_kwh": 0,
+        "in_pass_id": "9ace9a55-1abd-4137-a805-e5aa79380483",
+        "sim_run_id": "79734636-8a6c-4ac3-9b8e-b87b005432bd",
+        "vehicle_id": "a24e3f67-3653-4bd0-9362-2dcfd3d6abe9",
+        "data_source": "twin",
+        "departed_at": null,
+        "identity_in": "plate",
+        "out_pass_id": null,
+        "tread_in_mm": 5.8,
+        "contract_met": null,
+        "identity_out": null,
+        "tread_out_mm": null,
+        "custody_began": "arrival_pass",
+        "custody_state": "in_custody",
+        "services_done": [],
+        "arrival_verdict": "expected",
+        "asset_class_code": "tesla_model_y_robotaxi_2024",
+        "damage_in_custody": [],
+        "departure_verdict": null,
+        "fleet_operator_id": "33333333-3333-3333-3333-333333333333",
+        "open_items_at_exit": null
+      },
+      {
+        "owner": "Tesla Robotaxi TN",
+        "soc_in": null,
+        "soc_out": 100,
+        "soil_in": null,
+        "vehicle": "Tesla-AV-047",
+        "depot_id": "11111111-1111-1111-1111-111111111111",
+        "soil_out": 0.593,
+        "visit_id": "488f3ff9-48c1-4917-9f7b-1a9dadc5c220",
+        "damage_in": null,
+        "dwell_min": null,
+        "sdr_count": 1,
+        "arrived_at": null,
+        "damage_out": [],
+        "energy_kwh": 2.63,
+        "in_pass_id": null,
+        "sim_run_id": "79734636-8a6c-4ac3-9b8e-b87b005432bd",
+        "vehicle_id": "814c9bc7-cf99-4028-93ba-1896279b574a",
+        "data_source": "twin",
+        "departed_at": "2026-12-03T14:13:00.186786+00:00",
+        "identity_in": null,
+        "out_pass_id": "54e17cbd-fbac-488a-a2d3-c11c372e2230",
+        "tread_in_mm": null,
+        "contract_met": true,
+        "identity_out": "plate",
+        "tread_out_mm": 3.4,
+        "custody_began": "before_the_run",
+        "custody_state": "returned_ready",
+        "services_done": [
+          "charge_dcfc"
+        ],
+        "arrival_verdict": null,
+        "asset_class_code": "tesla_model_y_robotaxi_2024",
+        "damage_in_custody": null,
+        "departure_verdict": "clear",
+        "fleet_operator_id": "33333333-3333-3333-3333-333333333333",
+        "open_items_at_exit": []
+      }
+    ],
+    "depot_id": "11111111-1111-1111-1111-111111111111",
+    "fleet_operator_id": "33333333-3333-3333-3333-333333333333"
+  },
+  "unknown_owner": {
+    "ok": false,
+    "error": "unknown_fleet_operator",
+    "message": "No such fleet operator."
+  }
+}
