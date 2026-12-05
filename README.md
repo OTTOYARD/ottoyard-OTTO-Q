@@ -60,7 +60,7 @@ owner's vehicles.
 | Tab | What it shows | Source |
 |---|---|---|
 | Overview | the live depot in 3D (OTTO-TWIN's own scene, framed), fleet by stage, how many of the vehicles in scope each depot machine is at work on, the latest decisions | OTTO-TWIN `/view.html`, `ottoq_depot_cards`, twin snapshot, `ottoq_activity_feed` |
-| Fleet | each vehicle, its work card, the depot's machines at work on it, its visit stage by stage, OTTO-Q's decisions about it; with an owner picked, what the owner's own agent set on its cars (charge limit, holds, service orders: on each card and in "Set by your agent"), and what outside agents asked about that owner's vehicles and what became of each ask (all read-only; the depot crew decides requests in OTTO-PULSE) | `ottoq_depot_cards`, twin snapshot, `ottoq_owner_board` (otto-q-core 0605/0606), `ottoq_agent_requests_for_operator` (otto-q-core 0559, readable here once 0560 is applied; until then each panel says it is built but not switched on) |
+| Fleet | each vehicle, its work card, the depot's machines at work on it, its visit stage by stage, OTTO-Q's decisions about it; with an owner picked, its cars' passes through the gate arches and each visit's custody record, what the owner's own agent set on its cars (charge limit, holds, service orders: on each card and in "Set by your agent"), and what outside agents asked about that owner's vehicles and what became of each ask (all read-only; the depot crew decides requests in OTTO-PULSE) | `ottoq_depot_cards`, twin snapshot, `ottoq_gate_board` (otto-q-core 0855-0857), `ottoq_owner_board` (otto-q-core 0605/0606), `ottoq_agent_requests_for_operator` (otto-q-core 0559, readable here once 0560 is applied; until then each panel says it is built but not switched on) |
 | Depots | stall occupancy (a faulted charger reads down, with its fault and repair time; a stall says what its charge arm is doing) and the reservation board | `ottoq_depot_cards`, depot layout, twin snapshot |
 | Energy | site power balance, battery, tariff, charging now | twin snapshot, `ottoq_twin_events_window` |
 | Incidents | what went wrong this run, and standing depot conditions, including a car kept from leaving unfinished and a car held past the readiness gate's limit for a person (vehicle first: no car leaves with a service still needed) | `ottoq_run_event_feed` (the twin's Events wording) |
@@ -89,6 +89,25 @@ is comes from `src/lib/twin/robotFacts.json`, a byte copy of the twin's `public/
 doing comes from the twin snapshot and `ottoq_depot_cards`. The depot crew's view of every machine is OTTO-PULSE's
 Robots tab, and the engineering model is the twin's Robotics tab: neither is in this cockpit.
 Screenshots: `docs/screenshots/2026-11-09-robots/` (its README says which are a staged scene).
+
+## Your cars at the depot's gates
+
+An arch at each gate of the twin depot identifies every car that comes in and goes out and reads its condition: its
+charge, its tires, how dirty it is and any body damage (otto-q-core 0855-0857). With an owner picked, the Fleet tab's
+**Gate arches** panel shows that owner's cars only (`src/components/live/GateArchesPanel.tsx`, `src/lib/gate-board.ts`,
+`src/hooks/use-gate-board.ts`):
+
+- **Alerts:** a car that left with work open, new body damage while the depot had the car, a car that arrived with no
+  plan, a car the arch could not match to a plate.
+- **Custody records:** one per visit. Each has the car's condition when the depot took it and when it gave it back,
+  the services done in the order they were done, and whether it left ready. A car that was in the depot before the run
+  began has the exit half only.
+- **Latest passes:** newest first.
+
+It reads `ottoq_gate_board` with the owner named, every 10 s, and changes nothing. With no owner picked it asks nothing:
+the engine answers one owner at a time. The arches never hold a car: a car that goes out with work open raises an
+alert, and the depot crew finds out why in OTTO-PULSE, which reads the same board for every owner. Every time is the
+run's sim clock, Nashville time. Screenshot: `docs/screenshots/2026-12-04-gate-arches/`.
 
 ## The live 3D depot on the Overview tab
 

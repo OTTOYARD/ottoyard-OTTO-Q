@@ -11,6 +11,7 @@ import { PlanPanel } from "@/components/live/PlanPanel";
 import { OperatorScopePicker, ScopedDecisionFeed, useOperatorScope } from "@/components/live/OperatorScope";
 import { AgentRequestsPanel } from "@/components/agents/AgentRequestsPanel";
 import { AgentReceiptBanner, OwnerSettingsPanel } from "@/components/agents/OwnerAgent";
+import { GateArchesPanel } from "@/components/live/GateArchesPanel";
 import { useAgentReceipt, useOwnerBoard } from "@/hooks/use-owner-board";
 import { agentLink } from "@/lib/agentLink";
 import { commandVehicleIds, isBoard } from "@/lib/owner-board";
@@ -262,6 +263,7 @@ const Index = () => {
             <FleetPanel fleetOperatorId={fleetOperatorId} showOperatorFilter={!fleetOperatorId} scopeLabel={fleetOperatorId ? "your fleet" : "all owners"}
               ownerSettings={board?.by_vehicle ?? null} highlightIds={receiptCars} machineNotes />
             <OwnerSettingsPanel fleetOperatorId={fleetOperatorId} query={ownerBoard} />
+            <GateArchesPanel fleetOperatorId={fleetOperatorId} />
             <ScopedDecisionFeed fleetOperatorId={fleetOperatorId} />
             <AgentRequestsPanel fleetOperatorId={fleetOperatorId} />
             <PendingOemGatesBanner />
