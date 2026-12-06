@@ -38,7 +38,7 @@ export interface GateIdentity {
 
 /** One thing still open on a car as it went out (otto-q-core ottoq_departure_open_items). */
 export interface GateOpenItem {
-  kind: 'charge_short' | 'fault_open' | 'service_open' | 'owner_hold' | 'tire_job_owed' | 'repair_needs_green_light' | string;
+  kind: 'charge_short' | 'fault_open' | 'service_open' | 'owner_hold' | 'tire_job_owed' | 'card_work_owed' | 'repair_needs_green_light' | string;
   soc_pct?: number;
   target_pct?: number;
   svc?: string;
@@ -234,6 +234,8 @@ export function openItemText(it: GateOpenItem): string {
     case 'service_open': return `${it.svc ? serviceWord(it.svc) : 'a service'} not done${it.status && it.status !== 'pending' ? ` (${plain(it.status)})` : ''}`;
     case 'owner_hold': return "its owner's hold";
     case 'tire_job_owed': return 'a tire job owed';
+    // 0866: a service the car's needs card grades must-do, not on its visit yet.
+    case 'card_work_owed': return `${it.svc ? serviceWord(it.svc) : 'a service'} owed`;
     case 'repair_needs_green_light': return `${it.svc ? serviceWord(it.svc) : 'a repair'} waiting for its owner's approval`;
     default: return humanize(it.kind).toLowerCase();
   }

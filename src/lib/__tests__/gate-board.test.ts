@@ -84,5 +84,8 @@ describe("what the owner reads", () => {
     // No car went out with work open on the captured run; these are the kinds ottoq_departure_open_items writes.
     expect(openItemText({ kind: "charge_short", soc_pct: 82.4, target_pct: 100 })).toBe("charge 82% of its 100% target");
     expect(openItemText({ kind: "service_open", svc: "exterior_wash", status: "pending" })).toBe("exterior wash not done");
+    expect(openItemText({ kind: "card_work_owed", svc: "software_update" })).toBe("software update owed");
+    expect(openItemText({ kind: "card_work_owed", svc: "item_retrieval" })).toBe("lost-item pickup owed");
+    expect(openItemText({ kind: "card_work_owed" })).toBe("a service owed");
   });
 });
