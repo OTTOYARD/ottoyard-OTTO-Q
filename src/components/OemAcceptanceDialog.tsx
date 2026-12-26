@@ -24,8 +24,6 @@ interface OemAcceptanceDialogProps {
   onOpenChange: (open: boolean) => void;
 }
 
-const OPERATOR_ID = "orchestra_operator"; // Demo: replace with auth.uid() when role gating lands
-
 export function OemAcceptanceDialog({ gate, open, onOpenChange }: OemAcceptanceDialogProps) {
   const [mode, setMode] = useState<"none" | "reject">("none");
   const [reason, setReason] = useState("");
@@ -71,7 +69,6 @@ export function OemAcceptanceDialog({ gate, open, onOpenChange }: OemAcceptanceD
       await accept.mutateAsync({
         taskId: gate.task_id,
         accepted,
-        accepted_by: OPERATOR_ID,
         reason: accepted ? undefined : reason.trim(),
       });
       toast.success(
@@ -80,11 +77,11 @@ export function OemAcceptanceDialog({ gate, open, onOpenChange }: OemAcceptanceD
           : `${gate.vehicle_external_ref ?? "Vehicle"} rejected. Vehicle held in emergency staging.`,
       );
       onOpenChange(false);
-    } catch (e: any) {
-      const msg = e?.message ?? "Request failed";
+    } catch (e: unknown) {
+      const msg = e instanceof Error ? e.message : "Request failed";
       // Standard error envelope handling
       if (msg.includes("CONFLICT") || msg.includes("409")) {
-        toast.info("Gate already resolved by another operator.");
+        toast.info("This approval expired or was already resolved.");
         onOpenChange(false);
       } else if (msg.includes("NOT_FOUND") || msg.includes("404")) {
         toast.info("Gate no longer exists.");
@@ -104,9 +101,9 @@ export function OemAcceptanceDialog({ gate, open, onOpenChange }: OemAcceptanceD
             <Badge
               variant="outline"
               className="h-5 px-1.5 text-[10px] font-medium border-primary/30 bg-primary/5 text-primary"
-              title="Action restricted to OEM Admin role in production"
+              title="Only authorized approvers for this fleet and depot can respond"
             >
-              OEM Admin
+              OEM approval
             </Badge>
           </DialogTitle>
           <DialogDescription>
@@ -158,6 +155,7 @@ export function OemAcceptanceDialog({ gate, open, onOpenChange }: OemAcceptanceD
               <label className="text-xs font-medium">Rejection reason (required)</label>
               <Textarea
                 value={reason}
+                maxLength={500}
                 onChange={(e) => setReason(e.target.value)}
                 placeholder="Why is this vehicle being rejected?"
                 rows={3}
@@ -208,7 +206,7 @@ export function OemAcceptanceDialog({ gate, open, onOpenChange }: OemAcceptanceD
                 variant="destructive"
                 size="sm"
                 onClick={() => onSubmit(false)}
-                disabled={accept.isPending || reason.trim().length < 3}
+                disabled={accept.isPending || expired || reason.trim().length < 3}
               >
                 Submit Rejection
               </Button>

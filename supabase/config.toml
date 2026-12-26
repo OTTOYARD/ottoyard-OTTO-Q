@@ -132,3 +132,7 @@ verify_jwt = false
 
 [functions.intelligence-threat-engine]
 verify_jwt = false
+
+# The function validates the signed-in user's session against the Orchestra auth project.
+[functions.orchestra-oem-accept]
+verify_jwt = false

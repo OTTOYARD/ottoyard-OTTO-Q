@@ -5,6 +5,7 @@
 
 import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 import { ottoQFetch } from "@/lib/otto-q-api";
+import { supabase } from "@/integrations/supabase/client";
 
 // ─── Types ────────────────────────────────────────────────────────────
 
@@ -175,43 +176,27 @@ export function useOemAccept() {
     mutationFn: async (args: {
       taskId: string;
       accepted: boolean;
-      accepted_by: string;
       reason?: string;
     }) => {
-      const { taskId, ...body } = args;
-      return ottoQFetch<{ ok: boolean; task_id: string; accepted: boolean }>(
-        `/tasks/${taskId}/oem-accept`,
-        { method: "POST", body: JSON.stringify(body) },
+      const { data, error } = await supabase.functions.invoke<{ accepted: boolean }>(
+        "orchestra-oem-accept",
+        { body: args },
       );
+      if (error) {
+        const response = "context" in error ? error.context : undefined;
+        if (response instanceof Response) {
+          const payload = await response.json().catch(() => null);
+          throw new Error(`${response.status}: ${payload?.error ?? "Approval request failed."}`);
+        }
+        throw new Error("Could not reach vehicle approval. Refresh the gate before trying again.");
+      }
+      if (data?.accepted !== args.accepted) throw new Error("OTTO-Q did not confirm the decision.");
+      return data;
     },
     onSuccess: () => {
       qc.invalidateQueries({ queryKey: ["pending-oem-gates"] });
       qc.invalidateQueries({ queryKey: ["progression-decisions"] });
       qc.invalidateQueries({ queryKey: ["visit-history"] });
-    },
-  });
-}
-
-export function useOemMidFlowFlag() {
-  const qc = useQueryClient();
-  return useMutation({
-    mutationFn: async (args: {
-      vehicleId: string;
-      flagged_by: string;
-      reason: string;
-      severity?: "low" | "medium" | "high" | "critical";
-      sequester?: boolean;
-    }) => {
-      const { vehicleId, ...body } = args;
-      return ottoQFetch<{ ok: boolean; vehicle_id: string; sequestered: boolean }>(
-        `/vehicles/${vehicleId}/oem-flag`,
-        { method: "POST", body: JSON.stringify(body) },
-      );
-    },
-    onSuccess: (_data, args) => {
-      qc.invalidateQueries({ queryKey: ["vehicles"] });
-      qc.invalidateQueries({ queryKey: ["visit-history", args.vehicleId] });
-      qc.invalidateQueries({ queryKey: ["progression-decisions"] });
     },
   });
 }
