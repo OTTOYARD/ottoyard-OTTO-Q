@@ -4,9 +4,10 @@ on:
   # Run when you add a special label to an Issue (safer than every comment)
   issues:
     types: [labeled]
-  # Still respond on @claude comments in PRs if you want
+  # Also run on a new @claude comment from the owner, a member or a collaborator
+  # (see the job's `if`). Not on `edited`: each edit would start another run.
   issue_comment:
-    types: [created, edited]
+    types: [created]
 
 # Required permissions
 permissions:
@@ -18,10 +19,14 @@ permissions:
 
 jobs:
   run-claude:
+    # Keep the @claude check here: it stops every other comment from starting the job.
+    # The action looks for the mention itself only if the step below sets no `prompt`.
     if: >
       (github.event_name == 'issues' && github.event.action == 'labeled' &&
        github.event.label.name == 'claude:implement')
-      || github.event_name == 'issue_comment'
+      || (github.event_name == 'issue_comment' &&
+          contains(github.event.comment.body, '@claude') &&
+          contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association))
     runs-on: ubuntu-latest
 
     steps:
