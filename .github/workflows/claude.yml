@@ -19,8 +19,8 @@ permissions:
 
 jobs:
   run-claude:
-    # Keep the @claude check here: the step below sets `prompt`, and with a prompt
-    # the action does not look for the mention itself.
+    # Keep the @claude check here: it stops every other comment from starting the job.
+    # The action looks for the mention itself only if the step below sets no `prompt`.
     if: >
       (github.event_name == 'issues' && github.event.action == 'labeled' &&
        github.event.label.name == 'claude:implement')
