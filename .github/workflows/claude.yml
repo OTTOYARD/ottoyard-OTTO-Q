@@ -4,9 +4,10 @@ on:
   # Run when you add a special label to an Issue (safer than every comment)
   issues:
     types: [labeled]
-  # Still respond on @claude comments in PRs if you want
+  # Also run on a new @claude comment from the owner, a member or a collaborator
+  # (see the job's `if`). Not on `edited`: each edit would start another run.
   issue_comment:
-    types: [created, edited]
+    types: [created]
 
 # Required permissions
 permissions:
@@ -18,13 +19,14 @@ permissions:
 
 jobs:
   run-claude:
-    # A comment starts a run only when it says @claude and comes from the owner, a member or a collaborator.
+    # Keep the @claude check here: it stops every other comment from starting the job.
+    # The action looks for the mention itself only if the step below sets no `prompt`.
     if: >
       (github.event_name == 'issues' && github.event.action == 'labeled' &&
        github.event.label.name == 'claude:implement')
       || (github.event_name == 'issue_comment' &&
-       contains(github.event.comment.body, '@claude') &&
-       contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association))
+          contains(github.event.comment.body, '@claude') &&
+          contains(fromJSON('["OWNER", "MEMBER", "COLLABORATOR"]'), github.event.comment.author_association))
     runs-on: ubuntu-latest
 
     steps:
@@ -35,24 +37,27 @@ jobs:
         with:
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ github.token }}
-          # Unified "prompt" input: tell Claude exactly to create a branch + PR
-          prompt: |
-            You are operating on the OTTOYARD repo.
-            If the event is an Issue labeled "claude:implement", IMPLEMENT the Issue.
-            Create a new branch, commit changes, and OPEN A PULL REQUEST against main.
-            Title the PR based on the Issue title and include a short rationale.
-            If the event is an @claude Issue/PR comment asking for implementation,
-            do the same: create a branch, commit, and open/update a PR.
+          # Same label as in the `if` above: the action ignores a label it isn't told about
+          label_trigger: "claude:implement"
+          # Don't set `prompt`: with one, the action gives Claude that text and nothing
+          # else. Without one, Claude gets the issue or comment that started the run, plus
+          # the standing instructions below. Keep double quotes, $ and lines starting with #
+          # out of them: the action cuts or drops those.
+          # Don't pre-approve gh pr create with --allowedTools: its options can publish a
+          # local file, so every call should go through Claude Code's safety check.
+          claude_args: |
+            --append-system-prompt "
+            If the claude:implement label started this run, IMPLEMENT the issue.
+            If an @claude comment asking for implementation started it, do the same.
+            On an open pull request, push to its branch. Otherwise push the new branch you
+            are on and OPEN A PULL REQUEST against main yourself with gh pr create, instead
+            of only leaving a link to create one. Title the PR based on the issue title and
+            include a short rationale. If opening it is refused or blocked, do not retry:
+            leave that link and say why.
 
             IMPORTANT:
+            - Read AGENTS.md first and follow it. Where CLAUDE.md disagrees with it,
+              CLAUDE.md is out of date.
             - Follow CLAUDE.md quality gates (strict TS, tests, docs).
-            - Do NOT leave results only in logs; produce a PR.
-
-          # Optional extra args if supported by your version of the Action
-          claude_args: |
-            {
-              "execution_preferences": {
-                "default_mode": "pr",         // prefer PRs
-                "allow_large_edits": true
-              }
-            }
+            - Do NOT leave results only in logs: code goes in a PR, answers in your comment.
+            "
